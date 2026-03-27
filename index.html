@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Editorial Board Onboarding – WYSE Journal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1b3e;
+    --gold: #b8922a;
+    --gold-light: #d4aa4e;
+    --cream: #f9f6f0;
+    --text: #1a1a2e;
+    --muted: #6b6b80;
+    --border: #ddd5c4;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* Header */
+  .header {
+    background: var(--navy);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(184,146,42,0.04) 40px,
+      rgba(184,146,42,0.04) 80px
+    );
+  }
+  .header-inner { position: relative; z-index: 1; }
+  .header-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    margin-bottom: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+  }
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .header h1 span { color: var(--gold-light); font-style: italic; }
+  .header p {
+    color: rgba(255,255,255,0.55);
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+    margin-top: 10px;
+  }
+
+  /* Gold divider */
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 16px auto 0;
+  }
+
+  /* Form container */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 20px 64px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.3px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    background: var(--gold);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .form-section {
+    margin-bottom: 40px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .form-section:nth-child(2) { animation-delay: 0.1s; }
+  .form-section:nth-child(3) { animation-delay: 0.2s; }
+  .form-section:nth-child(4) { animation-delay: 0.3s; }
+  .form-section:nth-child(5) { animation-delay: 0.4s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .field { margin-bottom: 20px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+  label .req { color: var(--gold); margin-left: 2px; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="url"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184,146,42,0.1);
+  }
+  textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b80' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+    cursor: pointer;
+  }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 500px) { .field-row { grid-template-columns: 1fr; } }
+
+  /* Checkbox group */
+  .checkbox-group { display: flex; flex-direction: column; gap: 10px; }
+  .checkbox-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .checkbox-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    min-width: 16px;
+    margin-top: 2px;
+    accent-color: var(--gold);
+    cursor: pointer;
+  }
+  .checkbox-item span {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* Radio group */
+  .radio-group { display: flex; flex-wrap: wrap; gap: 10px; }
+  .radio-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+    background: #fff;
+  }
+  .radio-pill input { accent-color: var(--gold); }
+  .radio-pill:has(input:checked) {
+    border-color: var(--gold);
+    background: rgba(184,146,42,0.07);
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  /* Submit */
+  .submit-area { text-align: center; margin-top: 12px; }
+  .submit-btn {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    padding: 15px 52px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .submit-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+  .submit-btn:hover {
+    background: #162b5e;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(13,27,62,0.25);
+  }
+  .submit-btn:active { transform: translateY(0); }
+
+  .note {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  /* Success state */
+  .success {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeUp 0.5s ease;
+  }
+  .success-icon {
+    width: 64px;
+    height: 64px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 26px;
+  }
+  .success h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .success p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    letter-spacing: 0.3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge">WYSE Publication</div>
+    <h1>Editorial Board<br/><span>Onboarding Form</span></h1>
+    <div class="divider"></div>
+    <p>WYSE International Journal of Multidisciplinary Research</p>
+  </div>
+</div>
+
+<div class="container">
+  <form id="onboardForm">
+
+    <!-- Personal Details -->
+    <div class="form-section">
+      <div class="section-title">Personal Details</div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Title <span class="req">*</span></label>
+          <select name="title" required>
+            <option value="">Select</option>
+            <option>Prof.</option>
+            <option>Dr.</option>
+            <option>Assoc. Prof.</option>
+            <option>Asst. Prof.</option>
+            <option>Mr.</option>
+            <option>Ms.</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" name="fullName" placeholder="As per official records" required/>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" name="email" placeholder="Official/institutional email" required/>
+        </div>
+        <div class="field">
+          <label>Phone / WhatsApp</label>
+          <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX"/>
+        </div>
+      </div>
+    </div>
+
+    <!-- Academic Credentials -->
+    <div class="form-section">
+      <div class="section-title">Academic Credentials</div>
+
+      <div class="field">
+        <label>Current Designation <span class="req">*</span></label>
+        <input type="text" name="designation" placeholder="e.g. Associate Professor, Senior Lecturer" required/>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Institution / University <span class="req">*</span></label>
+          <input type="text" name="institution" placeholder="Full name of institution" required/>
+        </div>
+        <div class="field">
+          <label>Department</label>
+          <input type="text" name="department" placeholder="e.g. Faculty of Law"/>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Highest Qualification</label>
+          <select name="qualification">
+            <option value="">Select</option>
+            <option>Ph.D.</option>
+            <option>LL.D.</option>
+            <option>LL.M.</option>
+            <option>M.Phil.</option>
+            <option>MBA</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Years of Experience</label>
+          <select name="experience">
+            <option value="">Select</option>
+            <option>Less than 2 years</option>
+            <option>2 – 5 years</option>
+            <option>5 – 10 years</option>
+            <option>10 – 20 years</option>
+            <option>20+ years</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>ORCID / Google Scholar / ResearchGate URL</label>
+        <input type="url" name="profileUrl" placeholder="https://"/>
+      </div>
+    </div>
+
+    <!-- Areas of Expertise -->
+    <div class="form-section">
+      <div class="section-title">Areas of Expertise</div>
+
+      <div class="field">
+        <label>Primary Discipline <span class="req">*</span></label>
+        <select name="primaryDiscipline" required>
+          <option value="">Select your primary field</option>
+          <option>Law</option>
+          <option>Public Policy</option>
+          <option>Management</option>
+          <option>Humanities</option>
+          <option>Social Sciences</option>
+          <option>Economics</option>
+          <option>Political Science</option>
+          <option>Education</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Specific Areas / Specialisations <span class="req">*</span></label>
+        <textarea name="specializations" placeholder="e.g. Constitutional Law, Corporate Governance, Gender Studies..." required></textarea>
+      </div>
+
+      <div class="field">
+        <label>Brief Bio / Research Interests</label>
+        <textarea name="bio" placeholder="A short paragraph about your academic work and research focus (100–150 words)..." style="min-height:120px;"></textarea>
+      </div>
+    </div>
+
+    <!-- Role Preference -->
+    <div class="form-section">
+      <div class="section-title">Role & Availability</div>
+
+      <div class="field">
+        <label>Preferred Role</label>
+        <div class="radio-group">
+          <label class="radio-pill"><input type="radio" name="role" value="reviewer" checked/> Reviewer</label>
+          <label class="radio-pill"><input type="radio" name="role" value="associate_editor"/> Associate Editor</label>
+          <label class="radio-pill"><input type="radio" name="role" value="advisory"/> Advisory Board</label>
+          <label class="radio-pill"><input type="radio" name="role" value="open"/> Open to Suggestion</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>I am comfortable with</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" name="comfortable" value="reviewing_manuscripts" checked/>
+            <span>Reviewing manuscripts (2–3 per quarter)</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="comfortable" value="editorial_discussions"/>
+            <span>Participating in editorial discussions</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="comfortable" value="suggesting_contributors"/>
+            <span>Suggesting potential contributors or reviewers</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="comfortable" value="advising_journal"/>
+            <span>Advising on journal scope and direction</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Any suggestions or expectations from the journal?</label>
+        <textarea name="suggestions" placeholder="We value your input. Please share any thoughts, concerns, or ideas..."></textarea>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="submit-area">
+      <button type="submit" class="submit-btn">Submit Onboarding Form</button>
+      <p class="note">By submitting, you confirm that the information provided is accurate.<br/>A member of our team will reach out to you shortly.</p>
+    </div>
+
+  </form>
+
+  <!-- Success Message -->
+  <div class="success" id="successMsg">
+    <div class="success-icon">✦</div>
+    <h2>Thank You for Joining Us</h2>
+    <p>Your onboarding details have been received.<br/>
+    Satyam Singh and the WYSE editorial team<br/>will be in touch with you shortly.</p>
+  </div>
+</div>
+
+<div class="footer">
+  WYSE International Journal of Multidisciplinary Research &nbsp;·&nbsp; wyseinternationaljournal@gmail.com
+</div>
+
+<script>
+  document.getElementById('onboardForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Collect form data
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData.entries());
+
+    // Get all selected checkboxes for "comfortable with"
+    const comfortableCheckboxes = document.querySelectorAll('input[name="comfortable"]:checked');
+    data.comfortable = Array.from(comfortableCheckboxes).map(cb => cb.value).join(', ');
+
+    // Add timestamp
+    data.submissionDate = new Date().toLocaleString();
+
+    // ✅ Google Apps Script Web App URL
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbymQ6AFqlLzkmO6KjSvKml5IoJoiyXckNMec7DY2PAaS4eLX4wzAzfLX43f3B-aO-UK/exec';
+
+    fetch(GOOGLE_SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: JSON.stringify(data)
+    }).catch(err => console.error('Submission error:', err));
+
+    // Show success message
+    this.style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
